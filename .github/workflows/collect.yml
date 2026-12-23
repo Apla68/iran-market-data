@@ -1,0 +1,105 @@
+
+name: Iran Market Data Collector
+
+'on':
+  workflow_dispatch:
+  schedule:
+    - cron: '45 5 * * 6,0-3'
+    - cron: '30 7 * * 6,0-3'
+    - cron: '0 8 * * 6,0-3'
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Collect market sources
+        run: |
+          mkdir -p data
+          python - <<'PY'
+          import json, requests, time
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+
+          headers = {
+              "User-Agent": "Mozilla/5.0",
+              "Accept": "application/json, text/plain, */*"
+          }
+
+          sources = {
+              "tsetmc": "https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch",
+              "codal": "https://search.codal.ir/api/search/v2/q",
+              "fipiran": "https://www.fipiran.ir/"
+          }
+
+          result = {
+              "fetched_at_utc": datetime.now(timezone.utc).isoformat(),
+              "fetched_at_tehran": datetime.now(
+                  ZoneInfo("Asia/Tehran")
+              ).isoformat(),
+              "sources": {}
+          }
+
+          for name, url in sources.items():
+              started = time.time()
+              try:
+                  response = requests.get(
+                      url, headers=headers, timeout=35
+                  )
+                  response.raise_for_status()
+
+                  try:
+                      payload = response.json()
+                      status = "ok"
+                      content_type = "json"
+                  except Exception:
+                      payload = response.text[:30000]
+                      status = "partial"
+                      content_type = "html_or_text"
+
+                  result["sources"][name] = {
+                      "status": status,
+                      "http_status": response.status_code,
+                      "content_type": content_type,
+                      "duration_seconds": round(time.time()-started, 2),
+                      "data": payload
+                  }
+
+              except Exception as error:
+                  result["sources"][name] = {
+                      "status": "error",
+                      "error": str(error),
+                      "duration_seconds": round(time.time()-started, 2)
+                  }
+
+          with open("data/latest.json", "w", encoding="utf-8") as f:
+              json.dump(result, f, ensure_ascii=False, indent=2)
+
+          with open("data/history.jsonl", "a", encoding="utf-8") as f:
+              f.write(json.dumps(result, ensure_ascii=False) + "\n")
+
+          print(json.dumps({
+              k: v["status"] for k, v in result["sources"].items()
+          }, ensure_ascii=False))
+
+          if all(v["status"] == "error" for v in result["sources"].values()):
+              raise SystemExit("All data sources failed")
+          PY
+
+      - name: Save collected data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Update market data"
+          git push
