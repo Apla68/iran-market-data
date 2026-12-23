@@ -2,10 +2,55 @@ name: Iran Market Data Collector
 
 'on':
   workflow_dispatch:
+  schedule:
+    - cron: '45 5 * * 6,0-3'
+    - cron: '0 8 * * 6,0-3'
+    - cron: '15 9 * * 6,0-3'
+    - cron: '0 18 * * 6,0-3'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iran-market-data
+  cancel-in-progress: false
 
 jobs:
-  test:
+  collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - name: Test workflow
-        run: echo "Workflow is working"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect market data
+        run: python main.py
+
+      - name: Upload raw data artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iran-market-data-${{ github.run_id }}
+          path: data/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit data history
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update market data snapshot"
+            git push
+          fi
