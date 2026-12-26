@@ -1,41 +1,41 @@
 {
   "schema_version": 2,
-  "received_at_utc": "2026-12-26T11:58:22.811845+00:00",
-  "received_at_tehran": "2026-12-26T15:28:22.811845+03:30",
+  "received_at_utc": "2026-12-26T14:36:14.446944+00:00",
+  "received_at_tehran": "2026-12-26T18:06:14.446944+03:30",
   "sources": {
     "tsetmc_market_watch": {
       "status": "error",
-      "error": "HTTPSConnectionPool(host='cdn.tsetmc.com', port=443): Max retries exceeded with url: /api/ClosingPrice/GetMarketWatch?market=0&industrialGroup=&paperTypes%5B0%5D=1&paperTypes%5B1%5D=2&paperTypes%5B2%5D=3&paperTypes%5B3%5D=4&paperTypes%5B4%5D=5&paperTypes%5B5%5D=6&paperTypes%5B6%5D=7&paperTypes%5B7%5D=8&paperTypes%5B8%5D=9&showTraded=false&withBestLimits=true&hEven=0&RefID=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='cdn.tsetmc.com', port=443) at 0x7fafe2f60e90>, 'Connection to cdn.tsetmc.com timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='cdn.tsetmc.com', port=443): Max retries exceeded with url: /api/ClosingPrice/GetMarketWatch?market=0&industrialGroup=&paperTypes%5B0%5D=1&paperTypes%5B1%5D=2&paperTypes%5B2%5D=3&paperTypes%5B3%5D=4&paperTypes%5B4%5D=5&paperTypes%5B5%5D=6&paperTypes%5B6%5D=7&paperTypes%5B7%5D=8&paperTypes%5B8%5D=9&showTraded=false&withBestLimits=true&hEven=0&RefID=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='cdn.tsetmc.com', port=443) at 0x7ff5f6fb2e70>, 'Connection to cdn.tsetmc.com timed out. (connect timeout=5)'))"
     },
     "tsetmc_legacy_market_watch": {
       "status": "error",
-      "error": "HTTPSConnectionPool(host='old.tsetmc.com', port=443): Max retries exceeded with url: /tsev2/data/MarketWatchInit.aspx?h=0&r=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='old.tsetmc.com', port=443) at 0x7fafe1cbb980>, 'Connection to old.tsetmc.com timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='old.tsetmc.com', port=443): Max retries exceeded with url: /tsev2/data/MarketWatchInit.aspx?h=0&r=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='old.tsetmc.com', port=443) at 0x7ff5f5ab7e90>, 'Connection to old.tsetmc.com timed out. (connect timeout=5)'))"
     },
     "codal_recent": {
       "status": "error",
-      "error": "HTTPSConnectionPool(host='search.codal.ir', port=443): Max retries exceeded with url: /api/search/v2/q?PageNumber=1&PageSize=20 (Caused by ConnectTimeoutError(<HTTPSConnection(host='search.codal.ir', port=443) at 0x7fafe1cbbe90>, 'Connection to search.codal.ir timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='search.codal.ir', port=443): Max retries exceeded with url: /api/search/v2/q?PageNumber=1&PageSize=20 (Caused by ConnectTimeoutError(<HTTPSConnection(host='search.codal.ir', port=443) at 0x7ff5f58f83b0>, 'Connection to search.codal.ir timed out. (connect timeout=5)'))"
     },
     "fipiran_site": {
       "status": "error",
-      "error": "HTTPSConnectionPool(host='www.fipiran.ir', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.fipiran.ir', port=443) at 0x7fafe1cbb9b0>, 'Connection to www.fipiran.ir timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='www.fipiran.ir', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.fipiran.ir', port=443) at 0x7ff5f5ab6f90>, 'Connection to www.fipiran.ir timed out. (connect timeout=5)'))"
     }
   },
   "errors": [
     {
       "source": "tsetmc_market_watch",
-      "error": "HTTPSConnectionPool(host='cdn.tsetmc.com', port=443): Max retries exceeded with url: /api/ClosingPrice/GetMarketWatch?market=0&industrialGroup=&paperTypes%5B0%5D=1&paperTypes%5B1%5D=2&paperTypes%5B2%5D=3&paperTypes%5B3%5D=4&paperTypes%5B4%5D=5&paperTypes%5B5%5D=6&paperTypes%5B6%5D=7&paperTypes%5B7%5D=8&paperTypes%5B8%5D=9&showTraded=false&withBestLimits=true&hEven=0&RefID=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='cdn.tsetmc.com', port=443) at 0x7fafe2f60e90>, 'Connection to cdn.tsetmc.com timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='cdn.tsetmc.com', port=443): Max retries exceeded with url: /api/ClosingPrice/GetMarketWatch?market=0&industrialGroup=&paperTypes%5B0%5D=1&paperTypes%5B1%5D=2&paperTypes%5B2%5D=3&paperTypes%5B3%5D=4&paperTypes%5B4%5D=5&paperTypes%5B5%5D=6&paperTypes%5B6%5D=7&paperTypes%5B7%5D=8&paperTypes%5B8%5D=9&showTraded=false&withBestLimits=true&hEven=0&RefID=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='cdn.tsetmc.com', port=443) at 0x7ff5f6fb2e70>, 'Connection to cdn.tsetmc.com timed out. (connect timeout=5)'))"
     },
     {
       "source": "tsetmc_legacy_market_watch",
-      "error": "HTTPSConnectionPool(host='old.tsetmc.com', port=443): Max retries exceeded with url: /tsev2/data/MarketWatchInit.aspx?h=0&r=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='old.tsetmc.com', port=443) at 0x7fafe1cbb980>, 'Connection to old.tsetmc.com timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='old.tsetmc.com', port=443): Max retries exceeded with url: /tsev2/data/MarketWatchInit.aspx?h=0&r=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='old.tsetmc.com', port=443) at 0x7ff5f5ab7e90>, 'Connection to old.tsetmc.com timed out. (connect timeout=5)'))"
     },
     {
       "source": "codal_recent",
-      "error": "HTTPSConnectionPool(host='search.codal.ir', port=443): Max retries exceeded with url: /api/search/v2/q?PageNumber=1&PageSize=20 (Caused by ConnectTimeoutError(<HTTPSConnection(host='search.codal.ir', port=443) at 0x7fafe1cbbe90>, 'Connection to search.codal.ir timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='search.codal.ir', port=443): Max retries exceeded with url: /api/search/v2/q?PageNumber=1&PageSize=20 (Caused by ConnectTimeoutError(<HTTPSConnection(host='search.codal.ir', port=443) at 0x7ff5f58f83b0>, 'Connection to search.codal.ir timed out. (connect timeout=5)'))"
     },
     {
       "source": "fipiran_site",
-      "error": "HTTPSConnectionPool(host='www.fipiran.ir', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.fipiran.ir', port=443) at 0x7fafe1cbb9b0>, 'Connection to www.fipiran.ir timed out. (connect timeout=5)'))"
+      "error": "HTTPSConnectionPool(host='www.fipiran.ir', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.fipiran.ir', port=443) at 0x7ff5f5ab6f90>, 'Connection to www.fipiran.ir timed out. (connect timeout=5)'))"
     }
   ],
   "market_data_status": "failed",
